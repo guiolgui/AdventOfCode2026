@@ -2,9 +2,9 @@ const tools = require('../General/tools');
 
 let bLog = true; let sFileInput = 'input';
 // bLog = false;
-sFileInput = 'input_test';
-const sTestP1 = false;
-const sTestP2 = false;
+// sFileInput = 'input_test';
+let sTestP1 = false;
+let sTestP2 = false;
 sTestP1 = true;
 sTestP2 = true;
 
