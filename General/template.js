@@ -1,12 +1,14 @@
 const tools = require('../General/tools');
 
-let bLog = true; let sFileInput = 'input';
+let bLog = true; let sFileInput = 'input'; let bFile = false;
+bFile = true;
 // bLog = false;
 // sFileInput = 'input_test';
 let sTestP1 = false;
 let sTestP2 = false;
 sTestP1 = true;
 sTestP2 = true;
+let stdFile = '';
 
 function main() {
 
@@ -26,10 +28,18 @@ function main() {
             console.time('P1');
             console.log('Partie 1 :>> ',part_one(t));
             console.timeEnd('P1');
+            if (bFile && stdFile != '' && stdFile != undefined){
+                tools.writeFileSync("./output.txt",stdFile);
+            }
 
+            // stdFile = '';
             // console.time('P2');
             // console.log('Partie 2 :>> ',part_two(t));
             // console.timeEnd('P2');
+            // if (bFile && stdFile != '' && stdFile != undefined){
+            //     tools.writeFileSync("./output.txt",stdFile);
+            // }
+
         })
         .catch((err) => {
             console.error(err);
@@ -58,11 +68,19 @@ function stdout(sOutput) {
     if (!bLog) {
         return;
     }
+    if (bFile) {
+        stdFile += sOutput;
+        return;
+    }
     process.stdout.write(sOutput);
 }
 
 function jumpline() {
     if (!bLog) {
+        return;
+    }
+    if (bFile) {
+        stdFile += `\r\n`;
         return;
     }
     process.stdout.write(`\r\n`);
@@ -91,7 +109,7 @@ function testP1(){
                 let t = data.split('\r\n');
                 let res = 0;
                 console.time('P1');
-                console.log('Partie 1 :>> ', res = part_one(t.map(e => e.split(''))));
+                console.log('Partie 1 :>> ', res = part_one(t));
                 console.timeEnd('P1');
                 if (res==val){
                     console.log('Fichier OK !',res,val);
@@ -120,7 +138,7 @@ function testP2() {
                 let t = data.split('\r\n');
                 let res = 0;
                 console.time('P2');
-                console.log('Partie 2 :>> ', res = part_two(t.map(e => e.split(''))));
+                console.log('Partie 2 :>> ', res = part_two(t));
                 console.timeEnd('P2');
                 if (res == val) {
                     console.log('Fichier OK !', res, val);
