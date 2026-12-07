@@ -28,8 +28,10 @@ function main() {
             console.time('P1');
             console.log('Partie 1 :>> ',part_one(t));
             console.timeEnd('P1');
-            if (bFile && stdFile != '' && stdFile != undefined){
-                tools.writeFileSync("./output.txt",stdFile);
+
+            if (bFile && stdFile != '' && stdFile != undefined) {
+                console.log('File written')
+                tools.writeFileSync("./output.txt", stdFile);
             }
 
             // stdFile = '';
@@ -37,6 +39,7 @@ function main() {
             // console.log('Partie 2 :>> ',part_two(t));
             // console.timeEnd('P2');
             // if (bFile && stdFile != '' && stdFile != undefined){
+            //     console.log('File written')
             //     tools.writeFileSync("./output.txt",stdFile);
             // }
 
@@ -116,6 +119,10 @@ function testP1(){
                 } else {
                     console.error('!!!!!!!!!!Fichier nOK', res, val);
                 }
+                if (bFile && stdFile != '' && stdFile != undefined) {
+                    console.log('File written')
+                    tools.writeFileSync("./output.txt", stdFile);
+                }
             })
             .catch((err) => {
                 console.error(err);
@@ -144,6 +151,10 @@ function testP2() {
                     console.log('Fichier OK !', res, val);
                 } else {
                     console.error('!!!!!!!!!!Fichier nOK', res, val);
+                }
+                if (bFile && stdFile != '' && stdFile != undefined){
+                    console.log('File written')
+                    tools.writeFileSync("./output.txt",stdFile);
                 }
             })
             .catch((err) => {
