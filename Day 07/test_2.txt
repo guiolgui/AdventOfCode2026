@@ -1,0 +1,22 @@
+
+test du fichier input_test_2 attendu => {"x":-1,"y":-1}
+	W/ instr A is at 10,20
+	W/ instr A is 2*M add to -1*X
+	W/ instr A is +3,-5 from D
+	W/ instr C is at 5,7
+	W/ instr C is -1,-2 from N
+	W/ instr P is +4,+2 from X
+P null { x: { a: 1, b: 4 }, y: { a: 1, b: 2 } }
+	W/ instr P is 2*N add to -1*M
+	W/ instr M is between X and A
+M null { x: { a: 0.5, b: 5 }, y: { a: 0.5, b: 10 } }
+	W/ instr M is 2*N add to -1*P
+	W/ instr N is between P and M
+	W/ instr N is +1,+2 from C
+	W/ instr D is -3,+5 from A
+	W/ instr A is at 10,20
+	W/ instr A is 2*M add to -1*X
+	W/ instr A is +3,-5 from D
+	W/ instr C is at 5,7
+	W/ instr C is -1,-2 from N
+	W/ instr [ 'P is +4,+2 from X', 'P is 2*N add to -1*M' ]
